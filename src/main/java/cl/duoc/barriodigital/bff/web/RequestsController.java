@@ -12,7 +12,6 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.util.UriComponentsBuilder;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -30,9 +29,7 @@ public class RequestsController {
 
     @GetMapping
     public List<Map<String, Object>> listar(@RequestParam Map<String, String> filtros, @AuthenticationPrincipal Jwt jwt) {
-        UriComponentsBuilder uri = UriComponentsBuilder.newInstance();
-        filtros.forEach(uri::queryParam);
-        return clients.listarRequests(uri.build().toUriString(), jwt.getTokenValue());
+        return clients.listarRequests(filtros, jwt.getTokenValue());
     }
 
     /** Endpoint esencial del caso (seccion 5). */
