@@ -27,19 +27,22 @@ public class DomainClients {
     private final RestClient report;
     private final RestClient rabbitadmin;
     private final RestClient kafkaadmin;
+    private final RestClient notify;
 
     public DomainClients(@Value("${barriodigital.requests.base-url}") String requestsUrl,
                          @Value("${barriodigital.catalog.base-url}") String catalogUrl,
                          @Value("${barriodigital.audit.base-url}") String auditUrl,
                          @Value("${barriodigital.report.base-url}") String reportUrl,
                          @Value("${barriodigital.rabbitadmin.base-url}") String rabbitadminUrl,
-                         @Value("${barriodigital.kafkaadmin.base-url}") String kafkaadminUrl) {
+                         @Value("${barriodigital.kafkaadmin.base-url}") String kafkaadminUrl,
+                         @Value("${barriodigital.notify.base-url}") String notifyUrl) {
         this.requests = clientePara(requestsUrl);
         this.catalog = clientePara(catalogUrl);
         this.audit = clientePara(auditUrl);
         this.report = clientePara(reportUrl);
         this.rabbitadmin = clientePara(rabbitadminUrl);
         this.kafkaadmin = clientePara(kafkaadminUrl);
+        this.notify = clientePara(notifyUrl);
     }
 
     /**
@@ -185,6 +188,12 @@ public class DomainClients {
         var spec = rabbitadmin.post().uri(path, variables).header(HttpHeaders.AUTHORIZATION, "Bearer " + bearer);
         if (body != null) spec.body(body);
         return spec.retrieve().body(Object.class);
+    }
+
+    /** Recorrido de cada comando consumido, del mas nuevo al mas viejo. */
+    public Object registroMensajes(String bearer) {
+        return notify.get().uri("/admin/registro")
+                .header(HttpHeaders.AUTHORIZATION, "Bearer " + bearer).retrieve().body(Object.class);
     }
 
     public Object leerKafka(String bearer, String path, Object... variables) {

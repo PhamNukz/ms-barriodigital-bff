@@ -41,6 +41,11 @@ public class DemoController {
         return clients.enviarRabbit(jwt.getTokenValue(), null, "/admin/queues/{nombre}/purge", "q.cmd." + cola + ".dlq");
     }
 
+    @GetMapping("/mensajes")
+    public Object mensajes(@AuthenticationPrincipal Jwt jwt) {
+        return clients.registroMensajes(jwt.getTokenValue());
+    }
+
     @GetMapping("/kafka/cluster")
     public Object kafka(@AuthenticationPrincipal Jwt jwt) {
         return clients.leerKafka(jwt.getTokenValue(), "/admin/cluster");

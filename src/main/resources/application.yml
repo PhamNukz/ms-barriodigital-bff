@@ -22,6 +22,8 @@ barriodigital:
     base-url: ${MS_RABBITADMIN_URL:http://localhost:8086}
   kafkaadmin:
     base-url: ${MS_KAFKAADMIN_URL:http://localhost:8087}
+  notify:
+    base-url: ${MS_NOTIFY_URL:http://localhost:8088}
   cors:
     # Coma-separado. En prod: el dominio real del frontend (CloudFront/S3, etc.)
     allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:4200}
